@@ -196,7 +196,7 @@ def get_existing_ayon_entities(
                 "status",
             },
         )
-        if (kitsu_id := (folder.get("data") or {}).get("kitsuId"))
+        if (kitsu_id := folder["data"].get("kitsuId"))
     }
     tasks_by_kitsu_id = {
         kitsu_id: task
@@ -213,7 +213,7 @@ def get_existing_ayon_entities(
                 "data",
             },
         )
-        if (kitsu_id := (task.get("data") or {}).get("kitsuId"))
+        if (kitsu_id := task["data"].get("kitsuId"))
     }
     return folders_by_kitsu_id, tasks_by_kitsu_id
 
@@ -417,7 +417,7 @@ def add_folder_operation(
         entity: The Kitsu entity to sync.
     """
     name_label = create_name_and_label(entity["name"])
-    data = dict(entity.get("data") or {})
+    data = entity["data"]
     if entity.get("description"):
         data["description"] = entity["description"]
 

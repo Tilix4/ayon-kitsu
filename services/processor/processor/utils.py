@@ -129,7 +129,7 @@ def get_ayon_folders_by_kitsu_ids(
         folder_types=folder_types,
         fields={"id", "name", "parentId", "folderType", "data"},
     ):
-        folder_kitsu_id = (folder.get("data") or {}).get("kitsuId")
+        folder_kitsu_id = folder["data"].get("kitsuId")
         if folder_kitsu_id in kitsu_ids:
             result[folder_kitsu_id] = folder
 
